@@ -1,0 +1,378 @@
+/* pingd — design tokens from DESIGN.md (OpenCode-design-analysis) */
+
+:root {
+  --ink: #201d1d;
+  --ink-deep: #0f0000;
+  --charcoal: #302c2c;
+  --body: #424245;
+  --mute: #646262;
+  --stone: #6e6e73;
+  --ash: #9a9898;
+  --canvas: #fdfcfc;
+  --surface-soft: #f8f7f7;
+  --surface-card: #f1eeee;
+  --surface-dark: #201d1d;
+  --surface-dark-elevated: #302c2c;
+  --hairline: rgba(15, 0, 0, 0.12);
+  --hairline-strong: #646262;
+  --on-dark: #fdfcfc;
+  --on-dark-mute: #9a9898;
+  --accent: #007aff;
+  --success: #30d158;
+  --warning: #ff9f0a;
+  --danger: #ff3b30;
+
+  --mono: 'Berkeley Mono', 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular,
+    Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+
+  --section: 96px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---- primary nav ---- */
+
+.nav {
+  height: 56px;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+}
+
+.nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.nav-wordmark {
+  font-size: 5px;
+  line-height: 1.15;
+  letter-spacing: 0;
+  white-space: pre;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.nav-status {
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 2;
+}
+
+/* ---- buttons ---- */
+
+.btn {
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 2;
+  border-radius: 4px;
+  padding: 2px 20px;
+  height: 36px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--canvas);
+}
+
+.btn-primary:active {
+  background: var(--ink-deep);
+}
+
+.btn-secondary {
+  background: var(--canvas);
+  color: var(--ink);
+  border: 1px solid var(--hairline-strong);
+}
+
+.btn:disabled {
+  background: var(--surface-card);
+  color: var(--ash);
+  border-color: transparent;
+  cursor: not-allowed;
+}
+
+.btn-tab {
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 2;
+  background: transparent;
+  color: var(--mute);
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 4px 16px;
+  cursor: pointer;
+}
+
+.btn-tab.active {
+  color: var(--ink);
+  border-bottom-color: var(--ash);
+}
+
+/* ---- hero TUI mockup ---- */
+
+.hero {
+  margin-top: 48px;
+}
+
+.hero-tui {
+  background: var(--surface-dark);
+  color: var(--on-dark);
+  padding: 64px 32px;
+  border-radius: 0;
+}
+
+.hero-wordmark {
+  white-space: pre;
+  font-size: 14px;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--on-dark);
+  overflow-x: auto;
+}
+
+.tui-prompt-row {
+  background: var(--surface-dark-elevated);
+  color: var(--on-dark);
+  border-radius: 4px;
+  padding: 8px 12px;
+  margin: 32px auto 0;
+  max-width: 560px;
+  white-space: nowrap;
+  overflow-x: auto;
+}
+
+.tui-prompt-row .pipe {
+  color: var(--ash);
+}
+
+.tui-prompt-row .cmd {
+  color: var(--accent);
+}
+
+.tui-prompt-row .ok {
+  color: var(--success);
+}
+
+.tui-hints {
+  margin-top: 24px;
+  text-align: center;
+  color: var(--ash);
+  font-size: 14px;
+  line-height: 2;
+}
+
+.tui-hints kbd {
+  font-family: var(--mono);
+}
+
+/* ---- sections ---- */
+
+.section {
+  margin-top: var(--section);
+}
+
+.section-label {
+  font-size: 16px;
+  font-weight: 700;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 16px;
+}
+
+.headline {
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-top: 48px;
+}
+
+.prose {
+  color: var(--body);
+  margin-top: 8px;
+}
+
+.prose strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* ---- form ---- */
+
+.field-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.text-input {
+  font-family: var(--mono);
+  font-size: 16px;
+  background: var(--surface-soft);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  padding: 8px 12px;
+  height: 40px;
+  flex: 1;
+  min-width: 240px;
+}
+
+.text-input:focus {
+  outline: none;
+  background: var(--canvas);
+  border-color: var(--ink);
+}
+
+.tab-strip {
+  display: flex;
+  border-bottom: 1px solid var(--hairline-strong);
+  margin-top: 16px;
+  overflow-x: auto;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.perm-row {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 2;
+  color: var(--mute);
+}
+
+.perm-row .ok {
+  color: var(--success);
+}
+
+.perm-row .bad {
+  color: var(--danger);
+}
+
+/* ---- list rows ---- */
+
+.list-row {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 8px 0;
+  color: var(--body);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.list-row .marker {
+  color: var(--ink);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.list-row .marker.fired {
+  color: var(--success);
+}
+
+.list-row .marker.cancelled {
+  color: var(--ash);
+}
+
+.list-row .label {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.list-row .meta {
+  color: var(--mute);
+  font-size: 14px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.list-row .cancel {
+  background: none;
+  border: none;
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--mute);
+  cursor: pointer;
+  text-decoration: underline;
+  flex-shrink: 0;
+}
+
+.empty-row {
+  padding: 8px 0;
+  color: var(--stone);
+}
+
+/* ---- install snippet ---- */
+
+.install-snippet {
+  background: var(--surface-card);
+  color: var(--ink);
+  border-radius: 4px;
+  padding: 12px 16px;
+  margin-top: 16px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+/* ---- footer ---- */
+
+.footer {
+  margin-top: var(--section);
+  border-top: 1px solid var(--hairline);
+  padding: 32px 0;
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 2;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---- responsive ---- */
+
+@media (max-width: 640px) {
+  :root {
+    --section: 48px;
+  }
+  .headline {
+    font-size: 28px;
+  }
+  .hero-tui {
+    padding: 48px 16px;
+  }
+  .hero-wordmark {
+    font-size: 8px;
+  }
+}
